@@ -10,13 +10,8 @@ project(CppBasicsHW)
 
 set(CMAKE_CXX_STANDARD 17)
 
-add_executable(app src/app.cpp
-        #       sequence.h
+add_executable(app src/app.cpp)
+
+set_target_properties(
+        app PROPERTIES CXX_STANDARD 17 CXX_STANDARD_REQUIRED ON
 )
-
-
-
-# Add tasks subprojects
-#include(cmake/utils.cmake)
-#add_subprojects(${CMAKE_SOURCE_DIR})
-
