@@ -16,6 +16,7 @@ namespace containers {
         virtual size_t size(bool use_prop) const = 0;
 
         virtual T at(size_t pos) const = 0;
+        virtual T& operator[](size_t pos) = 0;
     };
 
     /**
@@ -83,6 +84,7 @@ namespace containers {
         size_t size(bool use_prop) const override;
 
         T at(size_t pos) const override;
+        virtual T& operator[](size_t pos) override;
 
         Cursor<T> get_cursor() {
             return Cursor<T>(first_item_);
@@ -183,7 +185,7 @@ namespace containers {
         }
 
         // 5. Common case: insert element onto the middle list.
-        Item<int> * found_item = get_item_by_pos(pos);
+        Item<T> * found_item = get_item_by_pos(pos);
 
         // 5.1 Case where the element is not found by pos.
         if (found_item == nullptr) {
@@ -211,7 +213,7 @@ namespace containers {
             throw std::out_of_range("LinkedList<T>::erase");
         }
 
-        Item<int> * found_item = get_item_by_pos(pos);
+        Item<T> * found_item = get_item_by_pos(pos);
 
         if (found_item == nullptr) {
             throw std::out_of_range("LinkedList<T>::insert");
@@ -232,38 +234,11 @@ namespace containers {
             last_item_ = found_item->parent;
         }
         T value = found_item->value;
+
+        delete found_item; // Delete erased item from the memory heap (Remark # 2).
         size_--;
 
         return value;
-
-        /*do {
-            if (cur_index == pos) {
-                // Erase current element from the list.
-                // 1. Set child for the parent.
-                if (cur_item->parent != nullptr) {
-                    cur_item->parent->child = cur_item->child;
-                } else {
-                    // Current item is the first element. And its child must become the first element
-                    first_item_ = cur_item->child;
-                }
-
-                // 2. Set Parent for the child.
-                if (cur_item->child != nullptr) {
-                    cur_item->child->parent = cur_item->parent;
-                } else {
-                    last_item_ = cur_item->parent;
-                }
-
-                T value = cur_item->value;
-                size_--;
-                return value;
-            }
-
-            cur_item = cur_item->child;
-            cur_index++;
-        } while (cur_item != nullptr);
-
-        throw std::out_of_range("LinkedList<T>::erase");*/
     }
 
     /*
@@ -297,6 +272,15 @@ namespace containers {
         }
 
         throw std::out_of_range("LinkedList<T>::at");
+    }
+
+    template<typename T>
+    T & LinkedList<T>::operator[](const size_t pos) {
+        if (pos >= size_) {
+            throw std::out_of_range("LinkedList<T>::operator[]");
+        }
+
+        return get_item_by_pos(pos)->value;
     }
 
     template<typename T>

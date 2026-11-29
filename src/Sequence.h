@@ -224,8 +224,8 @@ namespace containers {
         }
 
 
-        if (pos < size_ - 2) {
-            for (size_t i = pos; i < size_ - 1; i++) {
+        for (size_t i = pos; i < size_ - 1; i++) {
+            if (i != size_ - 1) {
                 data_[i] = data_[i + 1];
             }
         }

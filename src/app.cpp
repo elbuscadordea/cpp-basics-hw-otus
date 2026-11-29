@@ -25,6 +25,8 @@ template <typename T>
 static void print_list_with_cursor(containers::LinkedList<T>& list);
 template <typename T>
 static void print_list_with_at(containers::LinkedList<T>& list);
+template <typename T>
+static void print_list_with_oper(containers::LinkedList<T>& list);
 
 static void println();
 
@@ -160,8 +162,11 @@ void linked_list_test() {
     // 3.1 Using Cursor.
     std::cout << "Print list content with Cursor class:" << std::endl;
     print_list_with_cursor<int>(list);
-    // 3.2 Using at member function.
+    // 3.2 Using at member function at().
     print_list_with_at<int>(list);
+    // 3.3 Using [] operator.
+    print_list_with_oper<int>(list);
+
     // 4. Print the size of the list.
     std::cout << "Size (using size_ property): " << list.size(true) << std::endl;
     std::cout << "Size (not using size_ property): " << list.size(false) << std::endl;
@@ -216,6 +221,19 @@ static void print_list_with_at(containers::LinkedList<T>& list) {
 
     for (size_t i = 0; i < list.size(true); i++) {
         std::cout << list.at(i);
+        if (i < list.size(true) - 1) {
+            std::cout << ", ";
+        }
+    }
+    println();
+}
+
+template <typename T>
+static void print_list_with_oper(containers::LinkedList<T>& list) {
+    std::cout << "Print list content with [] operator method:" << std::endl;
+
+    for (size_t i = 0; i < list.size(true); i++) {
+        std::cout << list[i];
         if (i < list.size(true) - 1) {
             std::cout << ", ";
         }
